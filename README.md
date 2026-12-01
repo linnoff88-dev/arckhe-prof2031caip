@@ -1,40 +1,29 @@
-ï»¿# CAIP ê¢â¬â Certified AI Professional
+[![arckhe-prof2031caip — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-prof2031caip/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# CAIP — Certified AI Professional
 
+Site oficial da certificação CAIP. Formato ARCKHÉ AI.
 
-Site oficial da certificaêÂ§êÂ£o CAIP. Formato ARCKHÉ AI.
-
-**Live:** https://linnoff88-dev.github.io/arckhe-/
+**Live:** https://linnoff88-dev.github.io/arckhe-prof2031caip/prof2031CAIP/
 
 ## Estrutura
 
 ```
 .
-ê¢âÅê¢ââ¬ê¢ââ¬ index.html                # Landing principal
-ê¢ââê¢ââ¬ê¢ââ¬ curso/
-    ê¢âÅê¢ââ¬ê¢ââ¬ trilha1/  # Foundation (Emerald)
-    ê¢âÅê¢ââ¬ê¢ââ¬ trilha2/  # Command (Blue)
-    ê¢âÅê¢ââ¬ê¢ââ¬ trilha3/  # Agents (Purple)
-    ê¢âÅê¢ââ¬ê¢ââ¬ trilha4/  # Practice (Amber)
-    ê¢âÅê¢ââ¬ê¢ââ¬ trilha5/  # Capstone (Teal)
-    ê¢ââê¢ââ¬ê¢ââ¬ trilha6/  # Specialist (Rose)
+├── index.html                # Landing principal
+└── curso/
+    ├── trilha1/  # Foundation (Emerald)
+    ├── trilha2/  # Command (Blue)
+    ├── trilha3/  # Agents (Purple)
+    ├── trilha4/  # Practice (Amber)
+    ├── trilha5/  # Capstone (Teal)
+    └── trilha6/  # Specialist (Rose)
 ```
 
-<!-- ARCKHÉ-backlink:v1 -->
+<!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://www.ARCKHÉ AI/cursos/92-caip-certified-ai-professional/)
-- [Guia: como aprender inteligêÂªncia artificial](https://www.ARCKHÉ AI/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.ARCKHÉ AI/cursos/)
-<!-- /ARCKHÉ-backlink:v1 -->
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-prof2031caip/cursos/92-caip-certified-ai-professional/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-prof2031caip/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-prof2031caip/cursos/)
+<!-- /arckhe-backlink:v1 -->

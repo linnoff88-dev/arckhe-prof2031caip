@@ -23,7 +23,7 @@ Site oficial da certificação CAIP. Formato ARCKHÉ AI.
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-prof2031caip/cursos/92-caip-certified-ai-professional/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-prof2031caip/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-prof2031caip/cursos/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-prof2031caip/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-prof2031caip/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-prof2031caip/)
 <!-- /arckhe-backlink:v1 -->

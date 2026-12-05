@@ -1,689 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trilha 2 — Command | CAIP</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; } .dark body { background-color: #111827; }
-    .topic-explanation { display: none; } .topic-explanation.active { display: block; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; } html:not(.dark) .bg-dark-800 { background-color: #f9fafb; } html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; } html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; } html:not(.dark) .text-neutral-300 { color: #4b5563; } html:not(.dark) .text-neutral-400 { color: #6b7280; } html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; } html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; } html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37, 99, 235, 0.12); } html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37, 99, 235, 0.08); } html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); } html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37, 99, 235, 0.18); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; } html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; } html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; } html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; } html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; } html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; } html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225, 29, 72, 0.08); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; } html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); } html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .text-sky-400 { color: #697B93; } html:not(.dark) .text-yellow-400 { color: #6C67BD; } html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; } html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-14">
-      <div class="flex items-center space-x-4">
-        <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"><span class="text-2xl">🎓</span><span class="font-bold text-lg hidden sm:inline">CAIP</span></a>
-        <span class="text-neutral-600">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-      </div>
-      <div class="flex items-center space-x-1 sm:space-x-2">
-        <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Foundation</span></a>
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Command</span></a>
-        <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Agents</span></a>
-        <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Practice</span></a>
-        <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Capstone</span></a>
-        <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Specialist</span></a>
-        <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-          <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-          <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">TRILHA 2 · COMMAND</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🎯 Comando e Engenharia de Contexto</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">A habilidade base do CAIP. Aqui você aprende a comandar IA com critério, nêo a usar como buscador. Briefing, contexto, julgamento, curadoria. Selo de saída: <strong class="text-blue-400">CAIP Prompt Engineer</strong>.</p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Módulos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">36</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~10h</div><div class="text-xs text-neutral-400">Duraçêo</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <a href="#modulo-2-1" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.1</span><span class="text-xs text-neutral-500">~90 min</span></div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🔄 Da execuçêo ao comando</h3>
-          <p class="text-xs text-neutral-400">A virada mental do CAIP</p>
-        </a>
-        <a href="#modulo-2-2" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.2</span><span class="text-xs text-neutral-500">~90 min</span></div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">📝 Anatomia do briefing CAIP</h3>
-          <p class="text-xs text-neutral-400">Os 6 elementos que mudam tudo</p>
-        </a>
-        <a href="#modulo-2-3" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.3</span><span class="text-xs text-neutral-500">~90 min</span></div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🧠 Contexto é tudo</h3>
-          <p class="text-xs text-neutral-400">Alimente sua AGI pessoal</p>
-        </a>
-        <a href="#modulo-2-4" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.4</span><span class="text-xs text-neutral-500">~90 min</span></div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">⚖️ Julgamento com critério</h3>
-          <p class="text-xs text-neutral-400">Como avaliar saída de IA</p>
-        </a>
-        <a href="#modulo-2-5" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.5</span><span class="text-xs text-neutral-500">~90 min</span></div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🎨 Curadoria e gosto</h3>
-          <p class="text-xs text-neutral-400">A alma que máquina nêo tem</p>
-        </a>
-        <a href="#modulo-2-6" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.6</span><span class="text-xs text-neutral-500">~90 min</span></div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">⚠️ Os 10 anti-padrões</h3>
-          <p class="text-xs text-neutral-400">Erros que matam o resultado</p>
-        </a>
-      </div>
-    </section>
-
-    <div class="mb-8 flex items-center space-x-4">
-      <h2 class="text-2xl font-bold">Conteúdo detalhado</h2>
-      <div class="flex-1 h-px bg-dark-600"></div>
-    </div>
-
-    <!-- MÓDULO 2.1 -->
-    <div id="modulo-2-1" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.1</span><span class="text-xs text-neutral-500">~90 min</span></div>
-        <h3 class="text-2xl font-bold mb-2">🔄 Da execuçêo ao comando</h3>
-        <p class="text-neutral-400 text-sm">A virada mental do CAIP. Você para de ser quem produz pra ser quem orquestra. Tudo o que vem depois depende disso.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">🎯</span>
-            <div><span class="font-medium">O que muda quando você comanda</span><span class="text-neutral-500 text-sm ml-2">- A diferença prática no dia a dia</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Você deixa de pedir tarefa e passa a especificar entrega. Define objetivo, contexto, critério e formato. A IA executa. Você revisa, refina, libera.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a diferença entre "gerei um texto" e "entreguei um produto". Quem comanda controla o resultado; quem só pede aceita o que vem.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Modo comando · Modo execuçêo · Especificaçêo de entrega · Controle de qualidade.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🧭</span>
-            <div><span class="font-medium">Mindset de orquestrador</span><span class="text-neutral-500 text-sm ml-2">- Pensar em fluxos, nêo em tarefas</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Orquestrador desenha o sistema: quem faz o quê, em que ordem, com qual critério. Executor faz mais uma vez. Mesma tarefa, perspectiva oposta.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Pensar em fluxo multiplica seu output. Você pensa uma vez e a IA roda 100 vezes. Pensar em tarefa te limita a 1 entrega por iteraçêo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Fluxo vs tarefa · Multiplicaçêo de output · Pensamento sistêmico · Reuso.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">❓</span>
-            <div><span class="font-medium">Saber o quê pedir</span><span class="text-neutral-500 text-sm ml-2">- O conteúdo do briefing importa mais que a forma</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de pensar em "como prompt", pense em "o quê eu quero, exatamente". Maior parte dos prompts ruins sêo pedidos vagos com palavras bonitas.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Clareza de objetivo é 80% da qualidade da resposta. Sem isso, prompt elegante vira poesia inútil.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Definiçêo de objetivo · Especificidade · Outcome esperado · Sucesso mensurável.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">✅</span>
-            <div><span class="font-medium">Critério de aceitaçêo antes de pedir</span><span class="text-neutral-500 text-sm ml-2">- Defina o "pronto" antes</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de fazer o pedido, escreva o que conta como "feito". Tipo: "máximo 3 parágrafos, tom formal, sem jargêo, com 1 exemplo numérico". Critério explícito sempre.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem critério, você gasta 5 iterações pedindo "agora mais curto, agora mais formal, agora com exemplo". Com critério, 1 ou 2 iterações basta.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Definition of done · Acceptance criteria · Especificaçêo prévia · Iteraçêo eficiente.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">🔁</span>
-            <div><span class="font-medium">Iterar em vez de aceitar</span><span class="text-neutral-500 text-sm ml-2">- A primeira resposta quase nunca é a boa</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Amador pede e copia. Profissional pede, lê com olho crítico, pede ajuste, lê de novo, refina. 3-5 iterações sêo a norma, nêo a exceçêo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A diferença entre entrega medíocre e excelente está em quantas iterações você faz. Quem itera entrega 3x melhor pelo mesmo tempo total.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Ciclo de iteraçêo · Feedback estruturado · Refinamento · Comparaçêo de versões.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">💬</span>
-            <div><span class="font-medium">Mudar seu vocabulário profissional</span><span class="text-neutral-500 text-sm ml-2">- Como você descreve o que faz</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Eu escrevo posts" vira "Eu opero uma máquina de conteúdo". "Eu analiso planilhas" vira "Eu orquestro análises automatizadas". Linguagem nova, valor novo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Como você descreve seu trabalho define como te precificam. Operador vale mais que executor — mesmo entregando o mesmo output.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Posicionamento profissional · Vocabulário de valor · Reframing · Bio de comando.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-2-1')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-2-1.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MÓDULO 2.2 -->
-    <div id="modulo-2-2" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.2</span><span class="text-xs text-neutral-500">~90 min</span></div>
-        <h3 class="text-2xl font-bold mb-2">📝 Anatomia do briefing CAIP</h3>
-        <p class="text-neutral-400 text-sm">Os 6 elementos que separam um pedido vago de um briefing que funciona. Template reutilizável incluído.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">📐</span>
-            <div><span class="font-medium">Os 6 elementos do briefing</span><span class="text-neutral-500 text-sm ml-2">- Objetivo, público, contexto, restrições, formato, exemplo</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Todo bom briefing tem 6 elementos: objetivo (o quê), público (pra quem), contexto (background), restrições (regras), formato (estrutura), exemplo (referência). Faltar qualquer um = resposta abaixo do ideal.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o template-base. Vira segunda natureza depois de 2 semanas. Multiplica qualidade de qualquer interaçêo com IA.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Briefing estruturado · Os 6 elementos · Template-base · Hábito profissional.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🎯</span>
-            <div><span class="font-medium">Objetivo claro vs objetivo vago</span><span class="text-neutral-500 text-sm ml-2">- A diferença entre pedido bom e pedido ruim</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Vago: "faça uma proposta". Claro: "proposta de R$ 30k pra cliente X, focada em reduçêo de custo, máximo 2 páginas, tom consultivo". Você sente a diferença no output.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">90% dos resultados ruins vêm de objetivo vago. Quem aprende a especificar objetivo bom tira 10x mais valor da mesma IA.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Especificidade · Verbo + complemento · Resultado mensurável · Antes/depois.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">👥</span>
-            <div><span class="font-medium">Definir público-alvo</span><span class="text-neutral-500 text-sm ml-2">- Quem vai ler a resposta importa</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Diretor de empresa de 50 funcionários, lê em 30 segundos, decide rápido" gera output muito diferente de "estagiário aprendendo, lê com calma". Mesma pergunta, audiência diferente.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Audiência define tom, profundidade, vocabulário, exemplos. Sem definir, IA chuta no genérico — que serve mal pra todo mundo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Persona de audiência · Tom adequado · Nível de profundidade · Vocabulário-alvo.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">📚</span>
-            <div><span class="font-medium">Contextualizar</span><span class="text-neutral-500 text-sm ml-2">- Background, situaçêo, premissas</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes do pedido, ofereça contexto: quem você é, qual situaçêo, o que veio antes. "Sou consultor júnior em escritório jurídico, cliente trouxe contrato complexo, preciso analisar antes de reuniêo amanhê."</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Contexto explícito reduz alucinaçêo e gera resposta calibrada pro seu caso real, nêo pra um caso genérico.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Background · Premissas · Estado atual · Restrições reais.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">📦</span>
-            <div><span class="font-medium">Formato esperado</span><span class="text-neutral-500 text-sm ml-2">- Estrutura, tamanho, exemplo de referência</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Diga o formato exato: "Tabela com colunas X, Y, Z. Máximo 5 linhas. 1 frase por célula." Ou "Bullets de no máx 15 palavras cada." Especificidade força a IA a respeitar.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Formato vago = output verborrágico. Formato preciso = output direto, fácil de usar.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Estrutura de saída · Limites quantitativos · Few-shot · Modelo de referência.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">📋</span>
-            <div><span class="font-medium">Template reutilizável</span><span class="text-neutral-500 text-sm ml-2">- Sua biblioteca de briefings pessoais</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Você monta 5-10 templates de briefing que cobrem 80% dos seus casos: e-mail formal, proposta comercial, análise de dado, resumo de reuniêo, post de LinkedIn. Reutiliza e ajusta variáveis.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Template salva 10 minutos por interaçêo. Em escala (40 interações/semana), sêo 6h+ devolvidas toda semana.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Biblioteca de prompts · Variável vs fixo · Iteraçêo de template · Versionamento.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-2-2')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-2-2.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MÓDULO 2.3 -->
-    <div id="modulo-2-3" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.3</span><span class="text-xs text-neutral-500">~90 min</span></div>
-        <h3 class="text-2xl font-bold mb-2">🧠 Contexto é tudo</h3>
-        <p class="text-neutral-400 text-sm">A maior parte do resultado vem do contexto, nêo do prompt. Como alimentar sua AGI pessoal com documentaçêo, exemplos e memória organizacional.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">📁</span>
-            <div><span class="font-medium">Memória organizacional</span><span class="text-neutral-500 text-sm ml-2">- Documente seu mundo</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Coleçêo viva de documentos sobre você: bio, projetos, clientes, processos, decisões. Quanto mais a IA souber, melhor responde. Pense em "AGENTS.md pessoal".</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem memória organizacional, você repete o mesmo contexto em cada interaçêo. Com ela, IA já chega calibrada.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">AGENTS.md · Wiki pessoal · Documentaçêo viva · Contexto persistente.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">⚙️</span>
-            <div><span class="font-medium">Custom instructions e profiles</span><span class="text-neutral-500 text-sm ml-2">- Configuraçêo persistente do seu assistente</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cada plataforma (ChatGPT, Claude, Gemini) deixa você salvar instruções permanentes. Quem é você, como gosta de receber respostas, regras fixas. Vale ouro.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a forma mais barata de personalizar. 5 minutos configurando hoje economiza milhares de mensagens repetitivas no ano.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">System prompt · Custom instructions · Personas · Configuraçêo persistente.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">📚</span>
-            <div><span class="font-medium">Bases de conhecimento privadas</span><span class="text-neutral-500 text-sm ml-2">- RAG sem precisar de dev</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Projects (ChatGPT/Claude), NotebookLM, Gems do Gemini — todos deixam você anexar PDFs, docs, planilhas. A IA passa a responder com base no seu material privado.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Transforma assistente genérico em especialista no seu caso: leis brasileiras, manual da empresa, histórico de clientes, etc.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">RAG light · Projects · Knowledge base · NotebookLM · Gems.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">📎</span>
-            <div><span class="font-medium">Anexar referência</span><span class="text-neutral-500 text-sm ml-2">- Docs, exemplos, dados no próprio chat</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de pedir, cole/anexe: texto-modelo, dado bruto, exemplo de boa entrega anterior. "Quero algo parecido com isso, mas adaptado pra esse cliente."</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Few-shot learning prático: 1 bom exemplo > 1.000 palavras de instruçêo. IA aprende seu estilo na hora.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Few-shot · Exemplo-âncora · Inspiraçêo explícita · Imitaçêo calibrada.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">🧵</span>
-            <div><span class="font-medium">Histórico contínuo vs threads novos</span><span class="text-neutral-500 text-sm ml-2">- Quando reaproveitar, quando começar do zero</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Thread longo acumula contexto — bom pra projeto em andamento. Mas vira "soup" depois de 50 mensagens. Saber quando começar de novo é crítico.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Threads sujos degradam qualidade. Threads bem mantidos compõem valor ao longo do tempo. Saber gerenciar = diferencial.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Higiene de thread · Saturaçêo de contexto · Reset estratégico · Salvamento de pontos-chave.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">📖</span>
-            <div><span class="font-medium">Sua wiki pessoal da IA</span><span class="text-neutral-500 text-sm ml-2">- Estrutura de pasta + práticas</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Estrutura mínima: pasta com prompts.md, perfis.md, biblioteca-de-exemplos/, dossiês-de-cliente/. Tudo em texto. Reutilizável em qualquer plataforma.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quem tem wiki pessoal multiplica produtividade 5x em 6 meses. Cada nova interaçêo reaproveita o capital intelectual acumulado.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Capital intelectual · Wiki pessoal · Reuso · Composiçêo de contexto.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-2-3')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-2-3.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MÓDULO 2.4 -->
-    <div id="modulo-2-4" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.4</span><span class="text-xs text-neutral-500">~90 min</span></div>
-        <h3 class="text-2xl font-bold mb-2">⚖️ Julgamento com critério</h3>
-        <p class="text-neutral-400 text-sm">A IA gera, você julga. Os 5 critérios universais, como detectar alucinaçêo, e quando aceitar versus reescrever.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">⚖️</span>
-            <div><span class="font-medium">Os 5 critérios universais</span><span class="text-neutral-500 text-sm ml-2">- Correçêo, completude, clareza, tom, fato</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">5 perguntas a fazer toda vez: está correto? está completo? está claro? o tom bate? os fatos conferem? Se 1 falha, nêo libera.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem critério, você libera output ruim por preguiça. Com critério, você libera só o que presta. Reputaçêo preservada.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Checklist de aceitaçêo · Critério explícito · Quality gate · Tom de voz.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🔍</span>
-            <div><span class="font-medium">Checagem de fato</span><span class="text-neutral-500 text-sm ml-2">- Nêo confiar cego nunca</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Toda afirmaçêo numérica, citaçêo, lei, estatística — checar. Use ferramentas de pesquisa, Google direto, Wikipedia. Confiança cega na IA = vergonha pública garantida.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A diferença entre profissional e amador é checagem. Profissional checa, amador copia. Custou pouco, mas vale tudo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Fact-checking · Verificaçêo cruzada · Fonte primária · Risco reputacional.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">🚨</span>
-            <div><span class="font-medium">Detectar alucinaçêo</span><span class="text-neutral-500 text-sm ml-2">- Os 7 sinais de que IA está inventando</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Sinais: confiança excessiva sem fonte, números muito redondos, citações sem URL, "pesquisas dizem", aspas atribuídas sem livro/data, nomes próprios que você nêo conhece, leis com número errado.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Treinar olho pra alucinaçêo te economiza erros catastróficos. Em direito, financeiro, saúde — alucinar = processo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Confabulaçêo · Falsa precisêo · Citaçêo inventada · Padrêo de alucinaçêo.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">🆚</span>
-            <div><span class="font-medium">Comparar versões e iterar</span><span class="text-neutral-500 text-sm ml-2">- A técnica do "me dá 3 versões"</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Em vez de pedir 1 versêo e aceitar, peça 3 com abordagens diferentes. Compare. Combine o melhor. Output final fica 3x melhor pelo mesmo tempo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Técnica simples, resultado absurdamente desproporcional. Quem usa nêo volta a pedir só 1 versêo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Geraçêo paralela · Comparaçêo · Combinaçêo · Best-of-N.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">✏️</span>
-            <div><span class="font-medium">Aceitar vs reescrever</span><span class="text-neutral-500 text-sm ml-2">- Quando parar de iterar</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Existe um ponto onde a IA nêo vai melhorar mais — só você consegue. Sinal: 3 iterações sem ganho perceptível. Aí você pega o melhor pedaço e reescreve à mêo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quem itera até a morte perde tempo. Quem assume controle no ponto certo entrega rápido e bem.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Diminishing returns · Mêo humana · Híbrido IA+humano · Ponto de parada.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">📏</span>
-            <div><span class="font-medium">Critério de qualidade explícito</span><span class="text-neutral-500 text-sm ml-2">- Documentar o que é "bom"</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Escreva, pra cada tipo de entrega seu, os critérios objetivos: "post de LinkedIn bom tem (a) hook nas 2 primeiras linhas, (b) 1 insight contra-intuitivo, (c) máximo 8 parágrafos, (d) CTA final."</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Critério escrito = critério aplicável. Sem isso, "bom" é opiniêo que muda toda hora.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Padrêo de qualidade · Critério objetivo · Rúbrica · Reuso de critério.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-2-4')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-2-4.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MÓDULO 2.5 -->
-    <div id="modulo-2-5" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.5</span><span class="text-xs text-neutral-500">~90 min</span></div>
-        <h3 class="text-2xl font-bold mb-2">🎨 Curadoria e gosto</h3>
-        <p class="text-neutral-400 text-sm">Por que IA gera texto "sem alma" — e como você vira o filtro editorial que separa genérico de excelente.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">😶</span>
-            <div><span class="font-medium">Por que IA gera "sem alma"</span><span class="text-neutral-500 text-sm ml-2">- O efeito média do treino</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">IA foi treinada na média da internet. Quando nêo dá direçêo forte, ela puxa pra média — voz neutra, sem ângulo, sem opiniêo, sem identidade. É o famoso "tom ChatGPT".</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender o "porquê do genérico" é o primeiro passo pra escapar dele. Quem nêo escapa vira ruído.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Efeito média · Tom AI · Distribuiçêo de treino · Default neutro.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🗣️</span>
-            <div><span class="font-medium">Desenvolver voz autoral</span><span class="text-neutral-500 text-sm ml-2">- Sua identidade contra a média</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Sua voz é o que separa você do feed. Quando você direciona com convicçêo ("nêo quero formal, quero contundente; corte adjetivos; afirme em vez de sugerir"), IA segue.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quem tem voz, multiplica com IA. Quem nêo tem, vira mais um. Voz é seu ativo principal.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Voz autoral · Tom de marca · Convicçêo · Repertório próprio.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">✂️</span>
-            <div><span class="font-medium">Filtro editorial</span><span class="text-neutral-500 text-sm ml-2">- Cortar bem é mais valioso que escrever bem</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">IA produz volume. Você produz valor. O caminho: gera 3x do necessário, depois corta 70%. O que sobra é melhor que escrever direto do zero.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Cortar bem é habilidade editorial — a IA nêo corta porque nêo sabe o que importa pra você. Sua funçêo: separar joia de cascalho.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Filtro editorial · Subtraçêo · Densidade · Hierarquia.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">🧩</span>
-            <div><span class="font-medium">Combinar saídas</span><span class="text-neutral-500 text-sm ml-2">- 3 versões → 1 melhor que todas</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Use IA pra gerar 3 versões diferentes. Pegue o melhor parágrafo de cada uma. Junte. Refine. Resultado: melhor que qualquer versêo sozinha.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a forma mais subestimada de subir qualidade. Custa 2 minutos a mais e dobra o nível da entrega.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Ensemble · Frankenstein editorial · Costura · Síntese híbrida.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">🔄</span>
-            <div><span class="font-medium">Refinamento iterativo</span><span class="text-neutral-500 text-sm ml-2">- O loop "cole isso de volta e refine"</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Padrêo: cola sua versêo editada de volta na IA. "Aqui está minha versêo. Identifique 3 pontos pra melhorar e proponha." Ela vê com olhos novos.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">IA como revisora é diferente de IA como geradora. Refina, polê, propõe ângulo novo. Aproveite os 2 papéis.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Revisêo por IA · Loop de polimento · Olho fresco · Pergunta socrática.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">🛑</span>
-            <div><span class="font-medium">Quando IA basta vs quando nêo</span><span class="text-neutral-500 text-sm ml-2">- O termômetro do "tá pronto"</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Email rotineiro: IA basta. Apresentaçêo pra cliente novo: precisa de mêo. Carta de demissêo difícil: nunca terceirizar. Sentir essa graduaçêo é parte do gosto.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber o que delegar 100%, o que delegar parcial e o que nunca delegar é o que diferencia operador maduro de noviço.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Grau de delegaçêo · Stakes · Risco × benefício · Toque pessoal.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-2-5')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-2-5.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MÓDULO 2.6 -->
-    <div id="modulo-2-6" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.6</span><span class="text-xs text-neutral-500">~90 min</span></div>
-        <h3 class="text-2xl font-bold mb-2">⚠️ Os 10 anti-padrões</h3>
-        <p class="text-neutral-400 text-sm">Erros que matam o resultado. Os 6 mais comuns que você provavelmente ainda comete — e como sair de cada um.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">🌫️</span>
-            <div><span class="font-medium">Pedidos vagos demais</span><span class="text-neutral-500 text-sm ml-2">- "Faça uma proposta" nêo é briefing</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Pedidos genéricos geram saídas genéricas. "Crie um post" sem dizer tema, público, tom, formato e tamanho = perda de tempo garantida.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o erro #1 dos iniciantes — e dura anos. Sair dele é meio caminho do CAIP.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Especificidade · Briefing mínimo viável · 6 elementos · Anti-vaguidade.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🔁</span>
-            <div><span class="font-medium">Aceitar a primeira resposta</span><span class="text-neutral-500 text-sm ml-2">- Quase nunca é a boa</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Iniciante pega o primeiro output e usa. Profissional itera 3-5 vezes. Mesma ferramenta, qualidade 5x diferente.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Pra parar de produzir lixo bonito. Aceitar a primeira é o caminho mais curto pro tom genérico.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Anti-preguiça · Iteraçêo obrigatória · Padrêo de qualidade · Pressêo por refinamento.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">🍝</span>
-            <div><span class="font-medium">Misturar 5 tarefas num prompt</span><span class="text-neutral-500 text-sm ml-2">- Uma de cada vez funciona melhor</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Analisa o documento, gera resumo, escreve email pro cliente e cria slide" num prompt só. Resultado: IA faz mal as 4. Uma de cada vez = melhor em todas.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Decomposiçêo é regra. Cadeia de tarefas pequenas > tarefa gigante.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Decomposiçêo · Pipeline · Single responsibility · Foco por iteraçêo.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">🔎</span>
-            <div><span class="font-medium">Usar como buscador</span><span class="text-neutral-500 text-sm ml-2">- IA nêo é Google melhorado</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Usar IA pra "buscar informaçêo" é desperdiçar o produto. Use IA pra <em>processar</em>, <em>sintetizar</em>, <em>decidir</em>, <em>executar</em>. Pra busca pura, use Perplexity ou Google.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você usa 5% do potencial da IA quando trata como buscador. O valor está no resto.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Caso de uso · Ferramenta certa pra tarefa certa · Underuse · Potencial nêo-utilizado.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">📋</span>
-            <div><span class="font-medium">Nêo dar contexto</span><span class="text-neutral-500 text-sm ml-2">- "Adivinha o que eu quero" nêo funciona</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Reescreva isso melhor" — sem dizer pra quem, por quê, pra qual canal. IA chuta. Você reclama. Cola contexto: nome do cliente, situaçêo, restriçêo, exemplo.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">90% das frustrações com IA sêo falta de contexto. Reduzir isso = upgrade imediato.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Maldiçêo do conhecimento · Contexto explícito · Anti-telepatia · Briefing-as-default.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">🤖</span>
-            <div><span class="font-medium">Confiar cegamente</span><span class="text-neutral-500 text-sm ml-2">- A última e pior das armadilhas</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Copiar e colar sem ler. Mandar e-mail sem revisar. Apresentar relatório sem checar número. Caminho garantido pra vergonha pública ou processo legal.</p></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sua assinatura, seu pescoço. IA é assistente, nêo cobertura. Toda saída passa pelo seu julgamento antes de virar entrega.</p></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Revisêo obrigatória · Responsabilidade fiduciária · Risco legal · Última milha humana.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-2-6')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-2-6.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <div class="flex flex-col sm:flex-row gap-4 mt-12">
-      <a href="../trilha1/index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Trilha 1 · Foundation</a>
-      <a href="../trilha3/index.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Próxima Trilha · Agents →</a>
-    </div>
-
-  </main>
-
-  <div id="modal-2-1" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.1</span><span class="font-semibold">Da execuçêo ao comando</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-1.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div>
-  <div id="modal-2-2" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.2</span><span class="font-semibold">Anatomia do briefing CAIP</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-2.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div>
-  <div id="modal-2-3" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.3</span><span class="font-semibold">Contexto é tudo</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-3.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div>
-  <div id="modal-2-4" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.4</span><span class="font-semibold">Julgamento com critério</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-4.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div>
-  <div id="modal-2-5" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.5</span><span class="font-semibold">Curadoria e gosto</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-5.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div>
-  <div id="modal-2-6" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.6</span><span class="font-semibold">Os 10 anti-padrões</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-6.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>CAIP — Certified AI Professional · 2026 · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <script>
-    function toggleTopic(button) {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Trilha 2 — Command | CAIP</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:bg-blue-500\/30:hover{background-color:rgba(37,99,235,.18)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .group:hover .group-hover\:text-blue-400{color:#2563eb}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-rose-400:hover{color:#9f1239}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(225,29,72,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"><span class="text-2xl">🎓</span><span class="font-bold text-lg hidden sm:inline">CAIP</span></a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Foundation</span></a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Command</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Agents</span></a> <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Practice</span></a> <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Capstone</span></a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Specialist</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">TRILHA 2 · COMMAND</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🎯 Comando e Engenharia de Contexto</h1> <p class="text-lg text-neutral-400 max-w-3xl">A habilidade base do CAIP. Aqui você aprende a comandar IA com critério, não a usar como buscador. Briefing, contexto, julgamento, curadoria. Selo de saída: <strong class="text-blue-400">CAIP Prompt Engineer</strong>.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Módulos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">36</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~10h</div><div class="text-xs text-neutral-400">Duração</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-12"> <h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> <a href="#modulo-2-1" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.1</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🔄 Da execução ao comando</h3> <p class="text-xs text-neutral-400">A virada mental do CAIP</p> </a> <a href="#modulo-2-2" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.2</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">📝 Anatomia do briefing CAIP</h3> <p class="text-xs text-neutral-400">Os 6 elementos que mudam tudo</p> </a> <a href="#modulo-2-3" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.3</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🧠 Contexto é tudo</h3> <p class="text-xs text-neutral-400">Alimente sua AGI pessoal</p> </a> <a href="#modulo-2-4" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.4</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">⚖️ Julgamento com critério</h3> <p class="text-xs text-neutral-400">Como avaliar saída de IA</p> </a> <a href="#modulo-2-5" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.5</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🎨 Curadoria e gosto</h3> <p class="text-xs text-neutral-400">A alma que máquina não tem</p> </a> <a href="#modulo-2-6" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold text-sm">2.6</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">⚠️ Os 10 anti-padrões</h3> <p class="text-xs text-neutral-400">Erros que matam o resultado</p> </a> </div> </section> <div class="mb-8 flex items-center space-x-4"> <h2 class="text-2xl font-bold">Conteúdo detalhado</h2> <div class="flex-1 h-px bg-dark-600"></div> </div> <div id="modulo-2-1" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.1</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="text-2xl font-bold mb-2">🔄 Da execução ao comando</h3> <p class="text-neutral-400 text-sm">A virada mental do CAIP. Você para de ser quem produz pra ser quem orquestra. Tudo o que vem depois depende disso.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🎯</span> <div><span class="font-medium">O que muda quando você comanda</span><span class="text-neutral-500 text-sm ml-2">- A diferença prática no dia a dia</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Você deixa de pedir tarefa e passa a especificar entrega. Define objetivo, contexto, critério e formato. A IA executa. Você revisa, refina, libera.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a diferença entre "gerei um texto" e "entreguei um produto". Quem comanda controla o resultado; quem só pede aceita o que vem.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Modo comando · Modo execução · Especificação de entrega · Controle de qualidade.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🧭</span> <div><span class="font-medium">Mindset de orquestrador</span><span class="text-neutral-500 text-sm ml-2">- Pensar em fluxos, não em tarefas</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Orquestrador desenha o sistema: quem faz o quê, em que ordem, com qual critério. Executor faz mais uma vez. Mesma tarefa, perspectiva oposta.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Pensar em fluxo multiplica seu output. Você pensa uma vez e a IA roda 100 vezes. Pensar em tarefa te limita a 1 entrega por iteração.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Fluxo vs tarefa · Multiplicação de output · Pensamento sistêmico · Reuso.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">❓</span> <div><span class="font-medium">Saber o quê pedir</span><span class="text-neutral-500 text-sm ml-2">- O conteúdo do briefing importa mais que a forma</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de pensar em "como prompt", pense em "o quê eu quero, exatamente". Maior parte dos prompts ruins são pedidos vagos com palavras bonitas.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Clareza de objetivo é 80% da qualidade da resposta. Sem isso, prompt elegante vira poesia inútil.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Definição de objetivo · Especificidade · Outcome esperado · Sucesso mensurável.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">✅</span> <div><span class="font-medium">Critério de aceitação antes de pedir</span><span class="text-neutral-500 text-sm ml-2">- Defina o "pronto" antes</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de fazer o pedido, escreva o que conta como "feito". Tipo: "máximo 3 parágrafos, tom formal, sem jargão, com 1 exemplo numérico". Critério explícito sempre.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem critério, você gasta 5 iterações pedindo "agora mais curto, agora mais formal, agora com exemplo". Com critério, 1 ou 2 iterações basta.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Definition of done · Acceptance criteria · Especificação prévia · Iteração eficiente.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🔁</span> <div><span class="font-medium">Iterar em vez de aceitar</span><span class="text-neutral-500 text-sm ml-2">- A primeira resposta quase nunca é a boa</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Amador pede e copia. Profissional pede, lê com olho crítico, pede ajuste, lê de novo, refina. 3-5 iterações são a norma, não a exceção.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A diferença entre entrega medíocre e excelente está em quantas iterações você faz. Quem itera entrega 3x melhor pelo mesmo tempo total.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Ciclo de iteração · Feedback estruturado · Refinamento · Comparação de versões.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">💬</span> <div><span class="font-medium">Mudar seu vocabulário profissional</span><span class="text-neutral-500 text-sm ml-2">- Como você descreve o que faz</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Eu escrevo posts" vira "Eu opero uma máquina de conteúdo". "Eu analiso planilhas" vira "Eu orquestro análises automatizadas". Linguagem nova, valor novo.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Como você descreve seu trabalho define como te precificam. Operador vale mais que executor — mesmo entregando o mesmo output.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Posicionamento profissional · Vocabulário de valor · Reframing · Bio de comando.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-2-1')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-2-1.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-2-2" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.2</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="text-2xl font-bold mb-2">📝 Anatomia do briefing CAIP</h3> <p class="text-neutral-400 text-sm">Os 6 elementos que separam um pedido vago de um briefing que funciona. Template reutilizável incluído.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">📐</span> <div><span class="font-medium">Os 6 elementos do briefing</span><span class="text-neutral-500 text-sm ml-2">- Objetivo, público, contexto, restrições, formato, exemplo</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Todo bom briefing tem 6 elementos: objetivo (o quê), público (pra quem), contexto (background), restrições (regras), formato (estrutura), exemplo (referência). Faltar qualquer um = resposta abaixo do ideal.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o template-base. Vira segunda natureza depois de 2 semanas. Multiplica qualidade de qualquer interação com IA.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Briefing estruturado · Os 6 elementos · Template-base · Hábito profissional.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🎯</span> <div><span class="font-medium">Objetivo claro vs objetivo vago</span><span class="text-neutral-500 text-sm ml-2">- A diferença entre pedido bom e pedido ruim</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Vago: "faça uma proposta". Claro: "proposta de R$ 30k pra cliente X, focada em redução de custo, máximo 2 páginas, tom consultivo". Você sente a diferença no output.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">90% dos resultados ruins vêm de objetivo vago. Quem aprende a especificar objetivo bom tira 10x mais valor da mesma IA.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Especificidade · Verbo + complemento · Resultado mensurável · Antes/depois.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">👥</span> <div><span class="font-medium">Definir público-alvo</span><span class="text-neutral-500 text-sm ml-2">- Quem vai ler a resposta importa</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Diretor de empresa de 50 funcionários, lê em 30 segundos, decide rápido" gera output muito diferente de "estagiário aprendendo, lê com calma". Mesma pergunta, audiência diferente.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Audiência define tom, profundidade, vocabulário, exemplos. Sem definir, IA chuta no genérico — que serve mal pra todo mundo.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Persona de audiência · Tom adequado · Nível de profundidade · Vocabulário-alvo.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">📚</span> <div><span class="font-medium">Contextualizar</span><span class="text-neutral-500 text-sm ml-2">- Background, situação, premissas</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes do pedido, ofereça contexto: quem você é, qual situação, o que veio antes. "Sou consultor júnior em escritório jurídico, cliente trouxe contrato complexo, preciso analisar antes de reunião amanhê."</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Contexto explícito reduz alucinação e gera resposta calibrada pro seu caso real, não pra um caso genérico.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Background · Premissas · Estado atual · Restrições reais.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">📦</span> <div><span class="font-medium">Formato esperado</span><span class="text-neutral-500 text-sm ml-2">- Estrutura, tamanho, exemplo de referência</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Diga o formato exato: "Tabela com colunas X, Y, Z. Máximo 5 linhas. 1 frase por célula." Ou "Bullets de no máx 15 palavras cada." Especificidade força a IA a respeitar.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Formato vago = output verborrágico. Formato preciso = output direto, fácil de usar.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Estrutura de saída · Limites quantitativos · Few-shot · Modelo de referência.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">📋</span> <div><span class="font-medium">Template reutilizável</span><span class="text-neutral-500 text-sm ml-2">- Sua biblioteca de briefings pessoais</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Você monta 5-10 templates de briefing que cobrem 80% dos seus casos: e-mail formal, proposta comercial, análise de dado, resumo de reunião, post de LinkedIn. Reutiliza e ajusta variáveis.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Template salva 10 minutos por interação. Em escala (40 interações/semana), são 6h+ devolvidas toda semana.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Biblioteca de prompts · Variável vs fixo · Iteração de template · Versionamento.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-2-2')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-2-2.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-2-3" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.3</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="text-2xl font-bold mb-2">🧠 Contexto é tudo</h3> <p class="text-neutral-400 text-sm">A maior parte do resultado vem do contexto, não do prompt. Como alimentar sua AGI pessoal com documentação, exemplos e memória organizacional.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">📁</span> <div><span class="font-medium">Memória organizacional</span><span class="text-neutral-500 text-sm ml-2">- Documente seu mundo</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Coleção viva de documentos sobre você: bio, projetos, clientes, processos, decisões. Quanto mais a IA souber, melhor responde. Pense em "AGENTS.md pessoal".</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem memória organizacional, você repete o mesmo contexto em cada interação. Com ela, IA já chega calibrada.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">AGENTS.md · Wiki pessoal · Documentação viva · Contexto persistente.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">⚙️</span> <div><span class="font-medium">Custom instructions e profiles</span><span class="text-neutral-500 text-sm ml-2">- Configuração persistente do seu assistente</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cada plataforma (ChatGPT, Claude, Gemini) deixa você salvar instruções permanentes. Quem é você, como gosta de receber respostas, regras fixas. Vale ouro.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a forma mais barata de personalizar. 5 minutos configurando hoje economiza milhares de mensagens repetitivas no ano.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">System prompt · Custom instructions · Personas · Configuração persistente.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">📚</span> <div><span class="font-medium">Bases de conhecimento privadas</span><span class="text-neutral-500 text-sm ml-2">- RAG sem precisar de dev</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Projects (ChatGPT/Claude), NotebookLM, Gems do Gemini — todos deixam você anexar PDFs, docs, planilhas. A IA passa a responder com base no seu material privado.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Transforma assistente genérico em especialista no seu caso: leis brasileiras, manual da empresa, histórico de clientes, etc.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">RAG light · Projects · Knowledge base · NotebookLM · Gems.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">📎</span> <div><span class="font-medium">Anexar referência</span><span class="text-neutral-500 text-sm ml-2">- Docs, exemplos, dados no próprio chat</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de pedir, cole/anexe: texto-modelo, dado bruto, exemplo de boa entrega anterior. "Quero algo parecido com isso, mas adaptado pra esse cliente."</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Few-shot learning prático: 1 bom exemplo > 1.000 palavras de instrução. IA aprende seu estilo na hora.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Few-shot · Exemplo-âncora · Inspiração explícita · Imitação calibrada.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🧵</span> <div><span class="font-medium">Histórico contínuo vs threads novos</span><span class="text-neutral-500 text-sm ml-2">- Quando reaproveitar, quando começar do zero</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Thread longo acumula contexto — bom pra projeto em andamento. Mas vira "soup" depois de 50 mensagens. Saber quando começar de novo é crítico.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Threads sujos degradam qualidade. Threads bem mantidos compõem valor ao longo do tempo. Saber gerenciar = diferencial.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Higiene de thread · Saturação de contexto · Reset estratégico · Salvamento de pontos-chave.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">📖</span> <div><span class="font-medium">Sua wiki pessoal da IA</span><span class="text-neutral-500 text-sm ml-2">- Estrutura de pasta + práticas</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Estrutura mínima: pasta com prompts.md, perfis.md, biblioteca-de-exemplos/, dossiês-de-cliente/. Tudo em texto. Reutilizável em qualquer plataforma.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quem tem wiki pessoal multiplica produtividade 5x em 6 meses. Cada nova interação reaproveita o capital intelectual acumulado.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Capital intelectual · Wiki pessoal · Reuso · Composição de contexto.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-2-3')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-2-3.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-2-4" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.4</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="text-2xl font-bold mb-2">⚖️ Julgamento com critério</h3> <p class="text-neutral-400 text-sm">A IA gera, você julga. Os 5 critérios universais, como detectar alucinação, e quando aceitar versus reescrever.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">⚖️</span> <div><span class="font-medium">Os 5 critérios universais</span><span class="text-neutral-500 text-sm ml-2">- Correção, completude, clareza, tom, fato</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">5 perguntas a fazer toda vez: está correto? está completo? está claro? o tom bate? os fatos conferem? Se 1 falha, não libera.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem critério, você libera output ruim por preguiça. Com critério, você libera só o que presta. Reputação preservada.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Checklist de aceitação · Critério explícito · Quality gate · Tom de voz.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🔍</span> <div><span class="font-medium">Checagem de fato</span><span class="text-neutral-500 text-sm ml-2">- Não confiar cego nunca</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Toda afirmação numérica, citação, lei, estatística — checar. Use ferramentas de pesquisa, Google direto, Wikipedia. Confiança cega na IA = vergonha pública garantida.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A diferença entre profissional e amador é checagem. Profissional checa, amador copia. Custou pouco, mas vale tudo.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Fact-checking · Verificação cruzada · Fonte primária · Risco reputacional.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🚨</span> <div><span class="font-medium">Detectar alucinação</span><span class="text-neutral-500 text-sm ml-2">- Os 7 sinais de que IA está inventando</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Sinais: confiança excessiva sem fonte, números muito redondos, citações sem URL, "pesquisas dizem", aspas atribuídas sem livro/data, nomes próprios que você não conhece, leis com número errado.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Treinar olho pra alucinação te economiza erros catastróficos. Em direito, financeiro, saúde — alucinar = processo.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Confabulação · Falsa precisão · Citação inventada · Padrão de alucinação.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🆚</span> <div><span class="font-medium">Comparar versões e iterar</span><span class="text-neutral-500 text-sm ml-2">- A técnica do "me dá 3 versões"</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Em vez de pedir 1 versão e aceitar, peça 3 com abordagens diferentes. Compare. Combine o melhor. Output final fica 3x melhor pelo mesmo tempo.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Técnica simples, resultado absurdamente desproporcional. Quem usa não volta a pedir só 1 versão.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Geração paralela · Comparação · Combinação · Best-of-N.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">✏️</span> <div><span class="font-medium">Aceitar vs reescrever</span><span class="text-neutral-500 text-sm ml-2">- Quando parar de iterar</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Existe um ponto onde a IA não vai melhorar mais — só você consegue. Sinal: 3 iterações sem ganho perceptível. Aí você pega o melhor pedaço e reescreve à mão.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quem itera até a morte perde tempo. Quem assume controle no ponto certo entrega rápido e bem.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Diminishing returns · Mão humana · Híbrido IA+humano · Ponto de parada.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">📏</span> <div><span class="font-medium">Critério de qualidade explícito</span><span class="text-neutral-500 text-sm ml-2">- Documentar o que é "bom"</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Escreva, pra cada tipo de entrega seu, os critérios objetivos: "post de LinkedIn bom tem (a) hook nas 2 primeiras linhas, (b) 1 insight contra-intuitivo, (c) máximo 8 parágrafos, (d) CTA final."</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Critério escrito = critério aplicável. Sem isso, "bom" é opinião que muda toda hora.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Padrão de qualidade · Critério objetivo · Rúbrica · Reuso de critério.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-2-4')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-2-4.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-2-5" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.5</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="text-2xl font-bold mb-2">🎨 Curadoria e gosto</h3> <p class="text-neutral-400 text-sm">Por que IA gera texto "sem alma" — e como você vira o filtro editorial que separa genérico de excelente.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">😶</span> <div><span class="font-medium">Por que IA gera "sem alma"</span><span class="text-neutral-500 text-sm ml-2">- O efeito média do treino</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">IA foi treinada na média da internet. Quando não dá direção forte, ela puxa pra média — voz neutra, sem ângulo, sem opinião, sem identidade. É o famoso "tom ChatGPT".</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender o "porquê do genérico" é o primeiro passo pra escapar dele. Quem não escapa vira ruído.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Efeito média · Tom AI · Distribuição de treino · Default neutro.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🗣️</span> <div><span class="font-medium">Desenvolver voz autoral</span><span class="text-neutral-500 text-sm ml-2">- Sua identidade contra a média</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Sua voz é o que separa você do feed. Quando você direciona com convicção ("não quero formal, quero contundente; corte adjetivos; afirme em vez de sugerir"), IA segue.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quem tem voz, multiplica com IA. Quem não tem, vira mais um. Voz é seu ativo principal.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Voz autoral · Tom de marca · Convicção · Repertório próprio.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">✂️</span> <div><span class="font-medium">Filtro editorial</span><span class="text-neutral-500 text-sm ml-2">- Cortar bem é mais valioso que escrever bem</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">IA produz volume. Você produz valor. O caminho: gera 3x do necessário, depois corta 70%. O que sobra é melhor que escrever direto do zero.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Cortar bem é habilidade editorial — a IA não corta porque não sabe o que importa pra você. Sua função: separar joia de cascalho.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Filtro editorial · Subtração · Densidade · Hierarquia.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🧩</span> <div><span class="font-medium">Combinar saídas</span><span class="text-neutral-500 text-sm ml-2">- 3 versões → 1 melhor que todas</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Use IA pra gerar 3 versões diferentes. Pegue o melhor parágrafo de cada uma. Junte. Refine. Resultado: melhor que qualquer versão sozinha.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a forma mais subestimada de subir qualidade. Custa 2 minutos a mais e dobra o nível da entrega.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Ensemble · Frankenstein editorial · Costura · Síntese híbrida.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🔄</span> <div><span class="font-medium">Refinamento iterativo</span><span class="text-neutral-500 text-sm ml-2">- O loop "cole isso de volta e refine"</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Padrão: cola sua versão editada de volta na IA. "Aqui está minha versão. Identifique 3 pontos pra melhorar e proponha." Ela vê com olhos novos.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">IA como revisora é diferente de IA como geradora. Refina, polê, propõe ângulo novo. Aproveite os 2 papéis.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Revisão por IA · Loop de polimento · Olho fresco · Pergunta socrática.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🛑</span> <div><span class="font-medium">Quando IA basta vs quando não</span><span class="text-neutral-500 text-sm ml-2">- O termômetro do "tá pronto"</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Email rotineiro: IA basta. Apresentação pra cliente novo: precisa de mão. Carta de demissão difícil: nunca terceirizar. Sentir essa graduação é parte do gosto.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber o que delegar 100%, o que delegar parcial e o que nunca delegar é o que diferencia operador maduro de noviço.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Grau de delegação · Stakes · Risco × benefício · Toque pessoal.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-2-5')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-2-5.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-2-6" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-blue-400 font-bold">2.6</span><span class="text-xs text-neutral-500">~90 min</span></div> <h3 class="text-2xl font-bold mb-2">⚠️ Os 10 anti-padrões</h3> <p class="text-neutral-400 text-sm">Erros que matam o resultado. Os 6 mais comuns que você provavelmente ainda comete — e como sair de cada um.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🌫️</span> <div><span class="font-medium">Pedidos vagos demais</span><span class="text-neutral-500 text-sm ml-2">- "Faça uma proposta" não é briefing</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Pedidos genéricos geram saídas genéricas. "Crie um post" sem dizer tema, público, tom, formato e tamanho = perda de tempo garantida.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o erro #1 dos iniciantes — e dura anos. Sair dele é meio caminho do CAIP.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Especificidade · Briefing mínimo viável · 6 elementos · Anti-vaguidade.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🔁</span> <div><span class="font-medium">Aceitar a primeira resposta</span><span class="text-neutral-500 text-sm ml-2">- Quase nunca é a boa</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Iniciante pega o primeiro output e usa. Profissional itera 3-5 vezes. Mesma ferramenta, qualidade 5x diferente.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Pra parar de produzir lixo bonito. Aceitar a primeira é o caminho mais curto pro tom genérico.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Anti-preguiça · Iteração obrigatória · Padrão de qualidade · Pressão por refinamento.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🍝</span> <div><span class="font-medium">Misturar 5 tarefas num prompt</span><span class="text-neutral-500 text-sm ml-2">- Uma de cada vez funciona melhor</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Analisa o documento, gera resumo, escreve email pro cliente e cria slide" num prompt só. Resultado: IA faz mal as 4. Uma de cada vez = melhor em todas.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Decomposição é regra. Cadeia de tarefas pequenas > tarefa gigante.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Decomposição · Pipeline · Single responsibility · Foco por iteração.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🔎</span> <div><span class="font-medium">Usar como buscador</span><span class="text-neutral-500 text-sm ml-2">- IA não é Google melhorado</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Usar IA pra "buscar informação" é desperdiçar o produto. Use IA pra <em>processar</em>, <em>sintetizar</em>, <em>decidir</em>, <em>executar</em>. Pra busca pura, use Perplexity ou Google.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você usa 5% do potencial da IA quando trata como buscador. O valor está no resto.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Caso de uso · Ferramenta certa pra tarefa certa · Underuse · Potencial não-utilizado.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">📋</span> <div><span class="font-medium">Não dar contexto</span><span class="text-neutral-500 text-sm ml-2">- "Adivinha o que eu quero" não funciona</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Reescreva isso melhor" — sem dizer pra quem, por quê, pra qual canal. IA chuta. Você reclama. Cola contexto: nome do cliente, situação, restrição, exemplo.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">90% das frustrações com IA são falta de contexto. Reduzir isso = upgrade imediato.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Maldição do conhecimento · Contexto explícito · Anti-telepatia · Briefing-as-default.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🤖</span> <div><span class="font-medium">Confiar cegamente</span><span class="text-neutral-500 text-sm ml-2">- A última e pior das armadilhas</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Copiar e colar sem ler. Mandar e-mail sem revisar. Apresentar relatório sem checar número. Caminho garantido pra vergonha pública ou processo legal.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sua assinatura, seu pescoço. IA é assistente, não cobertura. Toda saída passa pelo seu julgamento antes de virar entrega.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Revisão obrigatória · Responsabilidade fiduciária · Risco legal · Última milha humana.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-2-6')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-2-6.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div class="flex flex-col sm:flex-row gap-4 mt-12"> <a href="../trilha1/index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Trilha 1 · Foundation</a> <a href="../trilha3/index.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Próxima Trilha · Agents →</a> </div> </main> <div id="modal-2-1" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.1</span><span class="font-semibold">Da execução ao comando</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-1.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div> <div id="modal-2-2" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.2</span><span class="font-semibold">Anatomia do briefing CAIP</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-2.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div> <div id="modal-2-3" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.3</span><span class="font-semibold">Contexto é tudo</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-3.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div> <div id="modal-2-4" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.4</span><span class="font-semibold">Julgamento com critério</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-4.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div> <div id="modal-2-5" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.5</span><span class="font-semibold">Curadoria e gosto</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-5.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div> <div id="modal-2-6" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"><div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"><div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-blue-400 font-bold">2.6</span><span class="font-semibold">Os 10 anti-padrões</span></div><button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button></div><iframe src="modulo-2-6.html" class="flex-1 w-full rounded-b-xl"></iframe></div></div> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>CAIP — Certified AI Professional · 2026 · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button) {
       const topicItem = button.closest('.topic-item');
       const explanation = topicItem.querySelector('.topic-explanation');
       const moduleCard = button.closest('.bg-dark-800');
@@ -704,7 +50,45 @@
     themeToggle.addEventListener('click', () => {
       themeToggleDarkIcon.classList.toggle('hidden'); themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark'); localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
